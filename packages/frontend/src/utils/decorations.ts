@@ -7,7 +7,7 @@ import {
 } from "@codemirror/view";
 
 import { isPresent } from "./optional";
-import { escapeRegex } from "./regex";
+import { escapeLiteralPattern } from "./regex";
 
 import {
   HighlightMode,
@@ -193,7 +193,60 @@ function getRedactionRanges(
 }
 
 function resolvePattern(regex: string, matchMode: MatchMode): string {
-  return matchMode === MatchMode.String ? escapeRegex(regex) : regex;
+  return matchMode === MatchMode.String ? escapeLiteralPattern(regex) : regex;
+}
+
+function countRuleMatches(
+  text: string,
+  regex: string,
+  matchMode: MatchMode,
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  const pattern = resolvePattern(regex, matchMode);
+  if (pattern.length === 0) return counts;
+
+  try {
+    for (const match of text.matchAll(new RegExp(pattern, "g"))) {
+      // Formatting only changes whitespace, so compare match identity with
+      // whitespace removed. Equal counts alone are not enough: a rule can stop
+      // matching one span and start matching another of the same length.
+      const content = match[0].replace(/\s+/g, "");
+      counts.set(content, (counts.get(content) ?? 0) + 1);
+    }
+  } catch {
+    return counts;
+  }
+
+  return counts;
+}
+
+/**
+ * Pretty formatting only changes whitespace, but it can add it where a rule's
+ * text had none, which would silently drop that redaction from the screenshot.
+ * When that happens the caller keeps the unformatted text for that side instead
+ * of rendering a body with fewer redactions than the source had.
+ */
+export function formattingDropsRedactions(
+  source: string,
+  displayed: string,
+  redactions: RedactionRule[],
+): boolean {
+  return redactions.some((rule) => {
+    const sourceCounts = countRuleMatches(source, rule.regex, rule.matchMode);
+    if (sourceCounts.size === 0) return false;
+
+    const displayedCounts = countRuleMatches(
+      displayed,
+      rule.regex,
+      rule.matchMode,
+    );
+
+    for (const [content, count] of sourceCounts) {
+      if ((displayedCounts.get(content) ?? 0) < count) return true;
+    }
+
+    return false;
+  });
 }
 
 export function applyDecorations(

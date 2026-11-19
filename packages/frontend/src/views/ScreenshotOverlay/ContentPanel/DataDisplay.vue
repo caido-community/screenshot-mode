@@ -9,13 +9,19 @@ import { SelectionContextMenu } from "@/components/SelectionContextMenu";
 import { useSDK } from "@/plugins/sdk";
 import {
   Disposition,
+  type MessageViewMode,
+  type RedactionRule,
   type ResponseMeta,
   RuleTarget,
   type ScreenshotSettings,
 } from "@/types";
-import { applyDecorations } from "@/utils/decorations";
+import {
+  applyDecorations,
+  formattingDropsRedactions,
+} from "@/utils/decorations";
 import { mountEditor } from "@/utils/editor";
 import { filterHeaders } from "@/utils/headers";
+import { formatHttpMessage, getHttpContentType } from "@/utils/httpFormatting";
 import { isPresent } from "@/utils/optional";
 
 const {
@@ -62,60 +68,102 @@ const contextMenuPosition = ref({ x: 0, y: 0 });
 const selectedText = ref("");
 const selectionTarget = ref<RuleTarget>(RuleTarget.Request);
 
-function updateEditors(): void {
-  const requestHeaderRules = [
-    ...settings.headersToHide.both,
-    ...settings.headersToHide.request,
-  ];
-  const responseHeaderRules = [
-    ...settings.headersToHide.both,
-    ...settings.headersToHide.response,
-  ];
-  const filteredRequest = filterHeaders(requestRaw, requestHeaderRules);
-  const filteredResponse = filterHeaders(responseRaw, responseHeaderRules);
+const requestHeaderRules = computed(() => [
+  ...settings.headersToHide.both,
+  ...settings.headersToHide.request,
+]);
+const responseHeaderRules = computed(() => [
+  ...settings.headersToHide.both,
+  ...settings.headersToHide.response,
+]);
 
-  const requestView = requestEditor.getEditorView();
-  const responseView = responseEditor.getEditorView();
+const requestRedactions = computed(() =>
+  settings.redactions.filter((rule) => rule.target === RuleTarget.Request),
+);
+const responseRedactions = computed(() =>
+  settings.redactions.filter((rule) => rule.target === RuleTarget.Response),
+);
 
-  requestView.dispatch({
-    changes: {
-      from: 0,
-      to: requestView.state.doc.length,
-      insert: filteredRequest,
-    },
-  });
+function displayMessage(
+  raw: string,
+  headerRules: string[],
+  mode: MessageViewMode,
+  redactions: RedactionRule[],
+): string {
+  const filtered = filterHeaders(raw, headerRules);
+  const formatted = formatHttpMessage(filtered, mode, getHttpContentType(raw));
 
-  responseView.dispatch({
-    changes: {
-      from: 0,
-      to: responseView.state.doc.length,
-      insert: filteredResponse,
-    },
-  });
+  if (formatted === filtered) return formatted;
 
+  return formattingDropsRedactions(filtered, formatted, redactions)
+    ? filtered
+    : formatted;
+}
+
+const displayedRequest = computed(() =>
+  displayMessage(
+    requestRaw,
+    requestHeaderRules.value,
+    settings.requestViewMode,
+    requestRedactions.value,
+  ),
+);
+const displayedResponse = computed(() =>
+  displayMessage(
+    responseRaw,
+    responseHeaderRules.value,
+    settings.responseViewMode,
+    responseRedactions.value,
+  ),
+);
+
+function applyRequestDecorations(): void {
   applyDecorations(
-    requestView,
+    requestEditor.getEditorView(),
     settings.highlights.filter((h) => h.target === RuleTarget.Request),
-    settings.redactions.filter((r) => r.target === RuleTarget.Request),
-  );
-
-  applyDecorations(
-    responseView,
-    settings.highlights.filter((h) => h.target === RuleTarget.Response),
-    settings.redactions.filter((r) => r.target === RuleTarget.Response),
+    requestRedactions.value,
   );
 }
 
+function applyResponseDecorations(): void {
+  applyDecorations(
+    responseEditor.getEditorView(),
+    settings.highlights.filter((h) => h.target === RuleTarget.Response),
+    responseRedactions.value,
+  );
+}
+
+function setEditorText(view: EditorView, text: string): void {
+  if (view.state.doc.toString() === text) return;
+
+  view.dispatch({
+    changes: { from: 0, to: view.state.doc.length, insert: text },
+  });
+}
+
+function updateRequestEditor(): void {
+  setEditorText(requestEditor.getEditorView(), displayedRequest.value);
+  applyRequestDecorations();
+}
+
+function updateResponseEditor(): void {
+  setEditorText(responseEditor.getEditorView(), displayedResponse.value);
+  applyResponseDecorations();
+}
+
+function updateEditors(): void {
+  updateRequestEditor();
+  updateResponseEditor();
+}
+
+watch(displayedRequest, updateRequestEditor);
+watch(displayedResponse, updateResponseEditor);
+
 watch(
-  () => [
-    requestRaw,
-    responseRaw,
-    settings.headersToHide,
-    settings.highlights,
-    settings.redactions,
-  ],
+  () => [settings.highlights, settings.redactions],
   () => {
-    updateEditors();
+    applyRequestDecorations();
+    applyResponseDecorations();
   },
   { deep: true },
 );
