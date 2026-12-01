@@ -111,7 +111,7 @@ async function handleSetDefault(template: Template): Promise<void> {
           <div class="flex items-center gap-2">
             <span
               v-if="isDefault(data)"
-              class="h-2 w-2 rounded-full bg-secondary-400"
+              class="h-2 w-2 rounded-full bg-fill-secondary"
               title="Default template"
             />
             <span>{{ data.name }}</span>
@@ -133,8 +133,8 @@ async function handleSetDefault(template: Template): Promise<void> {
               class="p-1 transition-colors"
               :class="
                 isDefault(data)
-                  ? 'text-secondary-400 cursor-default'
-                  : 'text-surface-400 hover:text-primary cursor-pointer'
+                  ? 'text-fg-secondary cursor-default'
+                  : 'text-fg-muted hover:text-fg-primary cursor-pointer'
               "
               :disabled="isDefault(data)"
               :title="isDefault(data) ? 'Default template' : 'Set as default'"
@@ -156,8 +156,8 @@ async function handleSetDefault(template: Template): Promise<void> {
       </Column>
 
       <template #empty>
-        <div class="py-8 text-center text-surface-400">
-          <i class="fas fa-inbox mb-2 text-3xl" />
+        <div class="py-8 text-center text-fg-muted">
+          <i class="fas fa-inbox mb-2 icon-message" />
           <p>No templates found</p>
         </div>
       </template>

@@ -16,6 +16,7 @@ import {
   RuleTarget,
   type RuleTarget as RuleTargetType,
 } from "@/types";
+import { DEFAULT_REDACTION_COLOR } from "@/utils/color";
 
 const { rule, inOverlay = false } = defineProps<{
   rule: RedactionRule;
@@ -151,7 +152,7 @@ function buildRule(
 
   if (mode === RedactionMode.Opaque) {
     const currentColor =
-      rule.mode === RedactionMode.Opaque ? rule.color : "#000000";
+      rule.mode === RedactionMode.Opaque ? rule.color : DEFAULT_REDACTION_COLOR;
     return {
       ...base,
       mode: RedactionMode.Opaque,
@@ -277,7 +278,7 @@ function handleMatchModeChange(value: MatchModeType): void {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2 rounded-lg border border-surface-600 p-3">
+  <div class="flex flex-col gap-2 rounded border border-line-default p-3">
     <div class="flex items-center gap-2">
       <InputText
         :model-value="rule.regex"
@@ -286,7 +287,7 @@ function handleMatchModeChange(value: MatchModeType): void {
             ? 'Literal string'
             : 'Regex pattern'
         "
-        class="min-w-0 flex-1 font-mono text-sm"
+        class="min-w-0 flex-1 font-mono text-caption"
         @update:model-value="handleRegexChange"
       />
       <Button
@@ -328,7 +329,7 @@ function handleMatchModeChange(value: MatchModeType): void {
         v-if="rule.mode === RedactionMode.Replace"
         :model-value="rule.replacementText"
         placeholder="[REDACTED]"
-        class="min-w-10 font-mono text-sm"
+        class="min-w-10 font-mono text-caption"
         @update:model-value="handleReplacementTextChange"
       />
     </div>

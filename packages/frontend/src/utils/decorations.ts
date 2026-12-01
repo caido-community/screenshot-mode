@@ -96,8 +96,10 @@ class RedactedWidget extends WidgetType {
     const span = document.createElement("span");
     span.textContent = this.text;
     span.className = "screenshot-redaction-replace";
+    /* eslint-disable design/no-raw-color -- a redaction box stays black with white text in every theme so it reads as redacted */
     span.style.cssText =
       "background-color: #000; color: #fff; padding: 0 4px; font-family: monospace; line-height: inherit;";
+    /* eslint-enable design/no-raw-color */
     return span;
   }
 }

@@ -272,7 +272,7 @@ defineExpose({
 
   <div
     v-if="isPresent(responseInfo) || isPresent(timestamp)"
-    class="flex shrink-0 items-center justify-between border-t border-surface-600 px-3 py-1 text-xs text-surface-400"
+    class="flex shrink-0 items-center justify-between border-t border-line-default px-3 py-1 text-caption text-fg-muted"
   >
     <span v-if="isPresent(timestamp)">{{ timestamp }}</span>
     <span v-else />

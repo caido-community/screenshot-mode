@@ -131,16 +131,16 @@ async function handleSave(): Promise<void> {
 <template>
   <div class="flex h-full flex-col p-2">
     <div
-      class="flex items-center justify-between border-b border-surface-600 pb-4"
+      class="flex items-center justify-between border-b border-line-default pb-4"
     >
       <div class="flex items-center gap-4">
         <Button
           icon="fas fa-arrow-left"
-          severity="secondary"
+          severity="contrast"
           text
           @click="handleCancel"
         />
-        <h2 class="text-lg font-semibold text-surface-50">
+        <h2 class="text-heading font-bold text-fg-strong">
           {{ isEditing ? "Edit Template" : "Create Template" }}
         </h2>
       </div>
@@ -154,7 +154,7 @@ async function handleSave(): Promise<void> {
 
     <div class="mt-4 flex-1 overflow-y-auto">
       <div class="mb-6">
-        <label class="mb-2 block text-sm font-medium text-surface-200">
+        <label class="mb-2 block text-caption font-medium text-fg-default">
           Template Name
         </label>
         <InputText

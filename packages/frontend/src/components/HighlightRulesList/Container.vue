@@ -26,7 +26,7 @@ function handleRuleDelete(index: number): void {
 
 <template>
   <div class="flex flex-col gap-2">
-    <div v-if="rules.length === 0" class="text-sm text-surface-400">
+    <div v-if="rules.length === 0" class="text-caption text-fg-muted">
       No highlights configured
     </div>
     <HighlightRuleInput

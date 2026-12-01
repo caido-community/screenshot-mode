@@ -89,7 +89,7 @@ defineExpose({
   <div class="flex w-full flex-1 flex-col">
     <div
       ref="captureRootRef"
-      class="flex w-full flex-1 flex-col overflow-hidden border border-surface-600"
+      class="flex w-full flex-1 flex-col overflow-hidden border border-line-default"
       :style="contentStyle"
     >
       <UrlHeader :url="url" :sni="sni" />
@@ -109,11 +109,11 @@ defineExpose({
     </div>
     <!-- Crop drag handle -->
     <div
-      class="flex h-2 w-full shrink-0 cursor-row-resize items-center justify-center bg-surface-800 transition-colors hover:bg-surface-700"
+      class="flex h-2 w-full shrink-0 cursor-row-resize items-center justify-center bg-surface-raised transition-colors hover:bg-surface-hover"
       title="Drag to adjust content height"
       @mousedown="(e) => emit('cropDragStart', e)"
     >
-      <div class="h-0.5 w-8 rounded bg-surface-500" />
+      <div class="h-0.5 w-8 rounded bg-fill-neutral" />
     </div>
   </div>
 </template>

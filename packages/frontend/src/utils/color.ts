@@ -1,3 +1,8 @@
+// eslint-disable-next-line design/no-raw-color -- default highlight colour users paint into screenshots, stored in their templates, not interface colour
+export const DEFAULT_HIGHLIGHT_COLOR = "#ffff00";
+// eslint-disable-next-line design/no-raw-color -- default opaque redaction colour users paint into screenshots, stored in their templates, not interface colour
+export const DEFAULT_REDACTION_COLOR = "#000000";
+
 export type Hsb = {
   h: number;
   s: number;

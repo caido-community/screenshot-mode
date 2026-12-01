@@ -32,18 +32,18 @@ const headersText = computed({
 </script>
 
 <template>
-  <div class="flex flex-1 flex-col rounded-lg border border-surface-600 p-4">
+  <div class="flex flex-1 flex-col rounded border border-line-default p-4">
     <div class="mb-2 flex items-center gap-2">
       <div
-        class="flex h-5 w-5 items-center justify-center rounded bg-surface-600"
+        class="flex h-5 w-5 items-center justify-center rounded bg-fill-neutral-subtle"
       >
-        <i class="fas fa-eye-slash text-xs text-surface-300" />
+        <i class="fas fa-eye-slash text-caption text-fg-subtle" />
       </div>
-      <label class="text-sm font-medium text-surface-200"
+      <label class="text-caption font-medium text-fg-default"
         >Headers to Hide</label
       >
     </div>
-    <p class="mb-2 text-xs text-surface-400">
+    <p class="mb-2 text-caption text-fg-muted">
       One header per line. Prefix with ! to always show
     </p>
     <SelectButton
@@ -57,10 +57,7 @@ const headersText = computed({
     <Textarea
       v-model="headersText"
       placeholder="Enter headers to hide, one per line"
-      class="min-h-32 w-full flex-1 font-mono text-sm"
-      :pt="{
-        root: { style: 'resize: vertical' },
-      }"
+      class="min-h-32 w-full flex-1 resize-y font-mono text-caption"
     />
   </div>
 </template>

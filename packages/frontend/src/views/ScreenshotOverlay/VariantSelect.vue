@@ -30,7 +30,7 @@ function handleSelect(id: string): void {
 
 <template>
   <div v-if="variants.length > 1" class="flex items-center gap-2">
-    <span class="text-xs font-medium uppercase text-surface-400">
+    <span class="text-caption font-medium uppercase text-fg-muted">
       {{ label }}
     </span>
     <Select

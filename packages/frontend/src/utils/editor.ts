@@ -18,7 +18,7 @@ ${scope} .c-card {
 ${scope} .c-card__header {
   display: flex !important;
   flex-shrink: 0 !important;
-  border-bottom: 0.15em solid rgb(0 0 0 / 0.2) !important;
+  border-bottom: 0.15em solid var(--color-line-subtle) !important;
 }
 ${scope} .c-editor-http-request__header,
 ${scope} .c-editor-http-response__header {
