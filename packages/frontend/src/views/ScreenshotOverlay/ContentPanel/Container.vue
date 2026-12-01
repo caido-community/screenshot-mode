@@ -63,6 +63,10 @@ const contentStyle = computed(() => {
     style.maxWidth = `${WIDTH_PRESETS[width.mode]}px`;
   }
 
+  if (settings.fontSize !== undefined) {
+    style["--c-editor-font-size"] = `${settings.fontSize}px`;
+  }
+
   if (cropMaxHeight !== undefined) {
     style.maxHeight = `${cropMaxHeight}px`;
     style.overflow = "hidden";

@@ -8,6 +8,7 @@ import Menu from "primevue/menu";
 import Popover from "primevue/popover";
 import Select from "primevue/select";
 import SelectButton from "primevue/selectbutton";
+import Slider from "primevue/slider";
 import Textarea from "primevue/textarea";
 import ToggleSwitch from "primevue/toggleswitch";
 import { computed, ref } from "vue";
@@ -122,6 +123,20 @@ const widthMode = computed({
     }
     emit("update", { ...settings, width: newWidth });
   },
+});
+
+const caidoEditorFontSize = Number.parseInt(
+  getComputedStyle(document.documentElement).getPropertyValue(
+    "--c-editor-font-size",
+  ),
+  10,
+);
+
+const fontSize = computed({
+  get: () =>
+    settings.fontSize ??
+    (Number.isNaN(caidoEditorFontSize) ? 13 : caidoEditorFontSize),
+  set: (value: number) => emit("update", { ...settings, fontSize: value }),
 });
 
 const widthPixelValue = computed({
@@ -324,6 +339,16 @@ function createTemplate() {
           class="w-32"
         />
       </div>
+    </div>
+
+    <div>
+      <div class="mb-2 flex items-center justify-between">
+        <label class="text-caption font-medium text-fg-default">
+          Font Size
+        </label>
+        <span class="text-caption text-fg-muted">{{ fontSize }}px</span>
+      </div>
+      <Slider v-model="fontSize" :min="8" :max="24" :step="1" class="mx-2" />
     </div>
 
     <div>

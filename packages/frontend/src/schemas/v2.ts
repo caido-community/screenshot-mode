@@ -15,6 +15,7 @@ export const V2SettingsSchema = z.object({
   redactions: z.array(RedactionRuleSchema),
   showTimestamp: z.boolean().default(false),
   showResponseInfo: z.boolean().default(true),
+  fontSize: z.number().int().min(8).max(24).optional(),
 });
 
 export const V2TemplateSchema = z.object({

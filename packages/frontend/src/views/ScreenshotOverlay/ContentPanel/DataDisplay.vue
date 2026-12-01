@@ -121,6 +121,15 @@ watch(
 );
 
 watch(
+  () => settings.fontSize,
+  async () => {
+    await nextTick();
+    requestEditor.getEditorView().requestMeasure();
+    responseEditor.getEditorView().requestMeasure();
+  },
+);
+
+watch(
   () => settings.width,
   async () => {
     emit("updateSplitterSizes", [50, 50]);
