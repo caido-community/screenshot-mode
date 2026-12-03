@@ -12,14 +12,16 @@ const dispositionOptions = [
 </script>
 
 <template>
-  <div class="rounded-lg border border-surface-600 p-4">
+  <div class="rounded border border-line-default p-4">
     <div class="mb-3 flex items-center gap-2">
       <div
-        class="flex h-5 w-5 items-center justify-center rounded bg-surface-600"
+        class="flex h-5 w-5 items-center justify-center rounded bg-fill-neutral-subtle"
       >
-        <i class="fas fa-columns text-xs text-surface-300" />
+        <i class="fas fa-columns text-caption text-fg-subtle" />
       </div>
-      <label class="text-sm font-medium text-surface-200">Default Layout</label>
+      <label class="text-caption font-medium text-fg-default"
+        >Default Layout</label
+      >
     </div>
     <SelectButton
       v-model="model"

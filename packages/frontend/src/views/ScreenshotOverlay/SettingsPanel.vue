@@ -8,6 +8,7 @@ import Menu from "primevue/menu";
 import Popover from "primevue/popover";
 import Select from "primevue/select";
 import SelectButton from "primevue/selectbutton";
+import Slider from "primevue/slider";
 import Textarea from "primevue/textarea";
 import ToggleSwitch from "primevue/toggleswitch";
 import { computed, ref } from "vue";
@@ -31,6 +32,7 @@ import {
   WidthMode,
   type WidthSetting,
 } from "@/types";
+import { DEFAULT_HIGHLIGHT_COLOR } from "@/utils/color";
 
 const { settings, selectedTemplateId } = defineProps<{
   settings: ScreenshotSettings;
@@ -123,6 +125,20 @@ const widthMode = computed({
   },
 });
 
+const caidoEditorFontSize = Number.parseInt(
+  getComputedStyle(document.documentElement).getPropertyValue(
+    "--c-editor-font-size",
+  ),
+  10,
+);
+
+const fontSize = computed({
+  get: () =>
+    settings.fontSize ??
+    (Number.isNaN(caidoEditorFontSize) ? 13 : caidoEditorFontSize),
+  set: (value: number) => emit("update", { ...settings, fontSize: value }),
+});
+
 const widthPixelValue = computed({
   get: () =>
     settings.width.mode === WidthMode.Pixel ? settings.width.value : 800,
@@ -149,7 +165,7 @@ function handleAddHighlight(): void {
     id: crypto.randomUUID(),
     regex: "",
     target: RuleTarget.Request,
-    color: "#ffff00",
+    color: DEFAULT_HIGHLIGHT_COLOR,
     mode: HighlightMode.Highlight,
     matchMode: MatchMode.Regex,
   };
@@ -206,7 +222,7 @@ function createTemplate() {
 <template>
   <div class="flex flex-col gap-6">
     <div>
-      <label class="mb-2 block text-sm font-medium text-surface-200">
+      <label class="mb-2 block text-caption font-medium text-fg-default">
         Template
       </label>
       <div class="flex items-center gap-2">
@@ -221,7 +237,7 @@ function createTemplate() {
         <Button
           icon="fas fa-rotate-right"
           size="small"
-          severity="secondary"
+          severity="contrast"
           title="Reset to template defaults"
           @click="emit('resetToTemplate')"
         />
@@ -244,7 +260,7 @@ function createTemplate() {
         <Menu ref="menu" :model="menuItems" popup />
         <Popover ref="op" append-to="body">
           <div class="flex flex-col gap-2 p-1">
-            <span class="font-medium text-surface-200">New Template</span>
+            <span class="font-medium text-fg-default">New Template</span>
             <InputText
               v-model="newTemplateName"
               placeholder="Template Name"
@@ -264,10 +280,10 @@ function createTemplate() {
 
     <div>
       <div class="mb-2">
-        <label class="block text-sm font-medium text-surface-200">
+        <label class="block text-caption font-medium text-fg-default">
           Headers to Hide
         </label>
-        <p class="text-xs text-surface-400">
+        <p class="text-caption text-fg-muted">
           One header per line. Prefix with ! to always show
         </p>
       </div>
@@ -283,12 +299,12 @@ function createTemplate() {
         v-model="headersText"
         rows="4"
         placeholder="Enter headers to hide"
-        class="w-full font-mono text-sm"
+        class="w-full font-mono text-caption"
       />
     </div>
 
     <div>
-      <label class="mb-2 block text-sm font-medium text-surface-200">
+      <label class="mb-2 block text-caption font-medium text-fg-default">
         Layout
       </label>
       <SelectButton
@@ -302,7 +318,7 @@ function createTemplate() {
     </div>
 
     <div>
-      <label class="mb-2 block text-sm font-medium text-surface-200">
+      <label class="mb-2 block text-caption font-medium text-fg-default">
         Content Width
       </label>
       <div class="flex items-center gap-2">
@@ -326,11 +342,21 @@ function createTemplate() {
     </div>
 
     <div>
-      <label class="mb-2 block text-sm font-medium text-surface-200">
+      <div class="mb-2 flex items-center justify-between">
+        <label class="text-caption font-medium text-fg-default">
+          Font Size
+        </label>
+        <span class="text-caption text-fg-muted">{{ fontSize }}px</span>
+      </div>
+      <Slider v-model="fontSize" :min="8" :max="24" :step="1" class="mx-2" />
+    </div>
+
+    <div>
+      <label class="mb-2 block text-caption font-medium text-fg-default">
         Metadata
       </label>
       <div class="flex items-center justify-between">
-        <label class="text-sm text-surface-200">Show Timestamp</label>
+        <label class="text-caption text-fg-default">Show Timestamp</label>
         <ToggleSwitch
           :model-value="settings.showTimestamp"
           @update:model-value="
@@ -339,7 +365,7 @@ function createTemplate() {
         />
       </div>
       <div class="mt-2 flex items-center justify-between">
-        <label class="text-sm text-surface-200">Show Response Info</label>
+        <label class="text-caption text-fg-default">Show Response Info</label>
         <ToggleSwitch
           :model-value="settings.showResponseInfo"
           @update:model-value="
@@ -351,11 +377,13 @@ function createTemplate() {
 
     <div>
       <div class="mb-2 flex items-center justify-between">
-        <label class="text-sm font-medium text-surface-200">Highlights</label>
+        <label class="text-caption font-medium text-fg-default"
+          >Highlights</label
+        >
         <Button
           icon="fas fa-plus"
           size="small"
-          severity="secondary"
+          severity="contrast"
           @click="handleAddHighlight"
         />
       </div>
@@ -368,11 +396,13 @@ function createTemplate() {
 
     <div>
       <div class="mb-2 flex items-center justify-between">
-        <label class="text-sm font-medium text-surface-200">Redactions</label>
+        <label class="text-caption font-medium text-fg-default"
+          >Redactions</label
+        >
         <Button
           icon="fas fa-plus"
           size="small"
-          severity="secondary"
+          severity="contrast"
           @click="handleAddRedaction"
         />
       </div>

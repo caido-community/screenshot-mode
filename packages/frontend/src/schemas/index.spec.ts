@@ -5,11 +5,13 @@ import {
   RedactionRuleSchema,
   V0SettingsSchema,
   V1StoredDataSchema,
+  V2SettingsSchema,
   V2StoredDataSchema,
   V2TemplateSchema,
   WidthSettingSchema,
 } from "@/schemas";
 import {
+  DEFAULT_SETTINGS,
   Disposition,
   HighlightMode,
   MatchMode,
@@ -387,5 +389,29 @@ describe("V2TemplateSchema", () => {
     };
     const result = V2TemplateSchema.safeParse(template);
     expect(result.success).toBe(true);
+  });
+});
+
+describe("V2SettingsSchema fontSize", () => {
+  it("accepts settings saved before fontSize existed", () => {
+    const result = V2SettingsSchema.safeParse(DEFAULT_SETTINGS);
+    expect(result.success).toBe(true);
+    expect(result.data?.fontSize).toBeUndefined();
+  });
+
+  it("accepts a font size within range", () => {
+    const result = V2SettingsSchema.safeParse({
+      ...DEFAULT_SETTINGS,
+      fontSize: 16,
+    });
+    expect(result.data?.fontSize).toBe(16);
+  });
+
+  it("rejects a font size outside the slider range", () => {
+    const result = V2SettingsSchema.safeParse({
+      ...DEFAULT_SETTINGS,
+      fontSize: 99,
+    });
+    expect(result.success).toBe(false);
   });
 });

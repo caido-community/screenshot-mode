@@ -18,15 +18,20 @@ ${scope} .c-card {
 ${scope} .c-card__header {
   display: flex !important;
   flex-shrink: 0 !important;
-  border-bottom: 0.15em solid rgb(0 0 0 / 0.2) !important;
+  border-bottom: 0.15em solid var(--color-line-subtle) !important;
 }
 ${scope} .c-editor-http-request__header,
 ${scope} .c-editor-http-response__header {
   display: flex !important;
   align-items: center !important;
-  padding: 0.5rem 1rem !important;
-  font-size: 0.875rem !important;
+  height: auto !important;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4) !important;
+  font-size: var(--text-caption) !important;
   font-weight: 500 !important;
+}
+${scope} .c-editor-http-request__footer,
+${scope} .c-editor-http-response__footer {
+  display: none !important;
 }
 ${scope} .c-card__footer {
   display: none !important;
