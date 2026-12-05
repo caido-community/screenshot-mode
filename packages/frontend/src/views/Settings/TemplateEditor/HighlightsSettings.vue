@@ -8,6 +8,7 @@ import {
   MatchMode,
   RuleTarget,
 } from "@/types";
+import { DEFAULT_HIGHLIGHT_COLOR } from "@/utils/color";
 
 const model = defineModel<HighlightRule[]>({ required: true });
 
@@ -16,7 +17,7 @@ function handleAdd(): void {
     id: crypto.randomUUID(),
     regex: "",
     target: RuleTarget.Request,
-    color: "#ffff00",
+    color: DEFAULT_HIGHLIGHT_COLOR,
     mode: HighlightMode.Highlight,
     matchMode: MatchMode.Regex,
   };
@@ -29,26 +30,26 @@ function handleUpdate(rules: HighlightRule[]): void {
 </script>
 
 <template>
-  <div class="rounded-lg border border-surface-600 p-4">
+  <div class="rounded border border-line-default p-4">
     <div class="mb-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <div
-          class="flex h-5 w-5 items-center justify-center rounded bg-surface-600"
+          class="flex h-5 w-5 items-center justify-center rounded bg-fill-neutral-subtle"
         >
-          <i class="fas fa-highlighter text-xs text-surface-300" />
+          <i class="fas fa-highlighter text-caption text-fg-subtle" />
         </div>
-        <label class="text-sm font-medium text-surface-200"
+        <label class="text-caption font-medium text-fg-default"
           >Default Highlights</label
         >
       </div>
       <Button
         icon="fas fa-plus"
         size="small"
-        severity="secondary"
+        severity="contrast"
         @click="handleAdd"
       />
     </div>
-    <p class="mb-3 text-xs text-surface-400">Regex patterns to highlight</p>
+    <p class="mb-3 text-caption text-fg-muted">Regex patterns to highlight</p>
     <HighlightRulesList :rules="model" @update="handleUpdate" />
   </div>
 </template>

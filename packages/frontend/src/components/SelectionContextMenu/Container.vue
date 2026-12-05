@@ -18,13 +18,14 @@ const emit = defineEmits<{
 <template>
   <div
     v-if="visible"
-    class="fixed z-[10000] rounded border border-surface-600 bg-surface-800 p-1 shadow-lg"
+    class="fixed z-detached flex gap-1 rounded border border-line-default bg-surface-page p-1"
     :style="{ top: `${y}px`, left: `${x}px` }"
   >
     <Button
       label="Highlight"
       icon="fas fa-highlighter"
-      class="text-primary"
+      severity="contrast"
+      size="small"
       text
       @click="emit('highlight')"
     />
@@ -32,7 +33,8 @@ const emit = defineEmits<{
     <Button
       label="Redact"
       icon="fas fa-mask"
-      class="text-primary"
+      severity="contrast"
+      size="small"
       text
       @click="emit('redact')"
     />
@@ -40,7 +42,8 @@ const emit = defineEmits<{
     <Button
       label="Hide Header"
       icon="fas fa-eye-slash"
-      class="text-primary"
+      severity="contrast"
+      size="small"
       text
       @click="emit('hideHeader')"
     />

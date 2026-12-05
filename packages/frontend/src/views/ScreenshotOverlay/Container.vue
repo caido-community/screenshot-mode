@@ -24,13 +24,13 @@ import {
   type ScreenshotSettings,
 } from "@/types";
 import { delay } from "@/utils/async";
+import { DEFAULT_HIGHLIGHT_COLOR } from "@/utils/color";
 import { isPresent } from "@/utils/optional";
 import {
   captureAndCopyToClipboard,
   captureAndDownload,
 } from "@/utils/screenshot";
 
-const DEFAULT_HIGHLIGHT_COLOR = "#ffff00";
 const DEFAULT_REDACTION_TEXT = "[REDACTED]";
 
 const sdk = useSDK();
@@ -258,17 +258,19 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="isVisible"
-      class="fixed inset-0 z-[500] flex items-center justify-center bg-black/60"
+      class="fixed inset-0 z-screenshot-overlay flex items-center justify-center bg-black/60"
       @click="handleBackdropClick"
     >
+      <!-- eslint-disable design/no-arbitrary-value -- the overlay sizes itself to the viewport, which is a measurement rather than a design value -->
       <div
-        class="flex h-[90vh] w-[95vw] flex-col overflow-hidden rounded-lg border border-surface-600 bg-surface-800 shadow-2xl"
+        class="flex h-[90vh] w-[95vw] flex-col overflow-hidden rounded border border-line-default bg-surface-raised"
       >
+        <!-- eslint-enable design/no-arbitrary-value -->
         <div
-          class="flex items-center justify-between border-b border-surface-600 px-4 py-3"
+          class="flex items-center justify-between border-b border-line-default px-4 py-3"
         >
           <div class="flex items-center gap-3">
-            <h2 class="text-lg font-semibold text-surface-50">
+            <h2 class="text-heading font-bold text-fg-strong">
               Screenshot Mode
             </h2>
             <Button
@@ -298,17 +300,17 @@ onUnmounted(() => {
               @select="selectResponseVariant"
             />
             <button
-              class="rounded p-1 text-surface-400 transition-colors hover:bg-surface-700 hover:text-surface-200"
+              class="rounded p-1 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg-default"
               @click="closeOverlay"
             >
-              <i class="fas fa-times text-lg" />
+              <i class="fas fa-times text-heading" />
             </button>
           </div>
         </div>
 
         <div class="flex flex-1 overflow-hidden">
           <div
-            class="w-1/4 min-w-64 overflow-y-auto border-r border-surface-600 p-4"
+            class="w-1/4 min-w-64 overflow-y-auto border-r border-line-default p-4"
           >
             <SettingsPanel
               v-if="isPresent(settings)"
@@ -322,7 +324,7 @@ onUnmounted(() => {
             />
           </div>
 
-          <div class="flex flex-1 flex-col overflow-hidden bg-surface-900">
+          <div class="flex flex-1 flex-col overflow-hidden bg-surface-page">
             <div class="flex flex-1 justify-center overflow-auto">
               <ContentPanel
                 v-if="isPresent(settings)"
@@ -354,7 +356,7 @@ onUnmounted(() => {
             </div>
             <button
               v-if="isPresent(cropMaxHeight)"
-              class="shrink-0 border-t border-surface-600 bg-surface-800 px-2 py-1 text-xs text-surface-400 transition-colors hover:bg-surface-700 hover:text-surface-200"
+              class="shrink-0 border-t border-line-default bg-surface-raised px-2 py-1 text-caption text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg-default"
               @click="handleCropReset"
             >
               Reset Height

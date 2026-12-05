@@ -64,7 +64,7 @@ function handleMatchModeChange(value: MatchModeType): void {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2 rounded-lg border border-surface-600 p-3">
+  <div class="flex flex-col gap-2 rounded border border-line-default p-3">
     <div class="flex items-center gap-2">
       <InputText
         :model-value="rule.regex"
@@ -73,7 +73,7 @@ function handleMatchModeChange(value: MatchModeType): void {
             ? 'Literal string'
             : 'Regex pattern'
         "
-        class="min-w-0 flex-1 font-mono text-sm"
+        class="min-w-0 flex-1 font-mono text-caption"
         @update:model-value="handleRegexChange"
       />
       <Button
